@@ -302,6 +302,25 @@ def file_sha256(file_path):
     return digest.hexdigest()
 
 
+def missing_data_message(external_dir, manifest_path=DEFAULT_MANIFEST):
+    """Return download instructions if any SpaPhish file is missing."""
+    missing = []
+    for expected in load_manifest(manifest_path)["files"]:
+        if not (Path(external_dir) / expected["filename"]).is_file():
+            missing.append(expected["filename"])
+
+    if not missing:
+        return ""
+
+    return (
+        "The SpaPhish data is not in this repository.\n"
+        "1. Download version 5 from https://data.mendeley.com/datasets/hz2d6gz7pc/5\n"
+        f"2. Put these files in {external_dir}:\n   "
+        + "\n   ".join(missing)
+        + "\nThe tests can run without the data: python -m unittest discover -s tests\n"
+    )
+
+
 def verify_external_files(external_dir, manifest_path=DEFAULT_MANIFEST):
     """Verify every required local SpaPhish file against the official manifest."""
     manifest = load_manifest(manifest_path)
@@ -1394,6 +1413,10 @@ def main():
 
     if args.score_final_holdout:
         run_final_evaluation_once()
+
+    message = missing_data_message(args.data.parent, args.manifest)
+    if message:
+        parser.exit(1, message)
 
     if args.reproduce_final_holdout:
         if args.reproduction_output_dir is None:

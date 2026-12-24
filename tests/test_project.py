@@ -45,6 +45,7 @@ from phishing_validation import (
     normalized_duplicate_key,
     build_sanitized_validation_triage,
     fit_primary_validation_model,
+    missing_data_message,
     load_development_rows,
     run_final_evaluation,
     run_final_evaluation_once,
@@ -909,6 +910,16 @@ class ProjectValidationTests(unittest.TestCase):
                 saved_split.columns
             )
         )
+
+    def test_missing_data_message_says_where_to_download(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            message = missing_data_message(temp_dir)
+            self.assertIn("https://data.mendeley.com/datasets/hz2d6gz7pc/5", message)
+            self.assertIn("Spaphish dataset - DiB.csv", message)
+
+            for expected in load_manifest()["files"]:
+                (Path(temp_dir) / expected["filename"]).touch()
+            self.assertEqual(missing_data_message(temp_dir), "")
 
     @unittest.skipUnless(DEFAULT_DATASET.exists(), "SpaPhish external data not available")
     def test_local_spaphish_copy_and_audit_inputs(self):
