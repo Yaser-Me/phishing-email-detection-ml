@@ -6,6 +6,8 @@ This version uses real Spanish emails, removes that problem, and shows what the 
 
 **On later emails, the model caught 316 of 423 phishing emails, missed 107, and flagged none of the 92 legitimate ones.** It can help decide what to review first. It should not block emails on its own.
 
+**My work (2026):** I found the repeated emails behind the 100% score, rebuilt the test on real emails, and wrote up what the model misses, with AI help.
+
 ## Results
 
 | | First version | This version |
