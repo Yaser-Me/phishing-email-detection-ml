@@ -78,6 +78,23 @@ These rules are frozen before the 2025 holdout is scored:
 
 The final holdout must not be scored during development evaluation.
 
+## Audit result and partitions
+
+The audit found no exact duplicate groups, 35 normalized duplicate groups
+affecting 89 rows, and 115 multi-message candidate groups affecting 442 rows.
+Candidate grouping is a reproducible similarity heuristic, not proof of a real
+campaign.
+
+| Partition | Legitimate | Phishing |
+|---|---:|---:|
+| Training | 458 | 225 |
+| Development validation | 114 | 56 |
+| Locked 2025 holdout | 92 | 423 |
+| Excluded as undated or mixed-undated | 0 | 27 |
+
+The locked 2025 holdout has 515 messages: 511 from 2025, and 4 older legitimate
+messages that were kept with their similar 2025 messages.
+
 ## Prediction restrictions
 
 The model may use only:

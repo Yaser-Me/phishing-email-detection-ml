@@ -56,6 +56,14 @@ scored the locked 2025 holdout once:
 | False negatives | 107 |
 | True positives | 316 |
 
+The locked 2025 holdout has 515 messages: 511 from 2025, and 4 older legitimate
+messages that were kept with their similar 2025 messages.
+
+Of the 515 messages, 423 are phishing, so calling every message phishing would
+give 0.821 accuracy, higher than the model's 0.792. It would also flag all 92
+legitimate messages, giving 0.500 balanced accuracy against the model's 0.874.
+Accuracy alone is not a fair measure here.
+
 The holdout never entered development fitting, prediction, threshold selection,
 or case review. Its lower phishing recall is a measured result; temporal change,
 template differences, and the text-only input are possible explanations, not
